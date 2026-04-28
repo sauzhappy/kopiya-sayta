@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrognoseAI — Previsões Desportivas com Inteligência Artificial</title>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1314154603951837');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1314154603951837&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --dark: #080B14;
+    --dark2: #0D1121;
+    --dark3: #111827;
+    --green: #00E676;
+    --green-dark: #00B050;
+    --blue: #1A73E8;
+    --white: #FFFFFF;
+    --gray: #9CA3AF;
+    --card-bg: rgba(255,255,255,0.04);
+    --border: rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  #particles-canvas {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+    opacity: 0.4;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(8,11,20,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  nav.scrolled { padding: 12px 5%; background: rgba(8,11,20,0.97); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px;
+    text-decoration: none; color: var(--white);
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--gray); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark)) !important;
+    color: var(--dark) !important;
+    padding: 10px 24px !important; border-radius: 8px !important;
+    font-weight: 700 !important; font-size: 0.85rem !important;
+    box-shadow: 0 0 20px rgba(201,168,76,0.3);
+    transition: all 0.3s !important;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(201,168,76,0.5) !important; }
+  .nav-cta::after { display: none !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201,168,76,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(0,230,118,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 60% at 10% 60%, rgba(26,115,232,0.06) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+    transition: transform 0.1s ease;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 0.8rem; font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+    animation: fadeInDown 0.8s ease;
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -2px; margin-bottom: 28px;
+    animation: fadeInUp 0.8s ease 0.1s both;
+  }
+  .gold-text {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--gray); max-width: 640px; margin: 0 auto 48px;
+    line-height: 1.7;
+    animation: fadeInUp 0.8s ease 0.2s both;
+  }
+
+  .hero-buttons {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.3s both;
+  }
+
+  .btn-primary {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    color: var(--dark);
+    padding: 18px 44px; border-radius: 12px;
+    font-weight: 800; font-size: 1rem;
+    text-decoration: none; display: inline-block;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.4);
+    transition: all 0.3s;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    animation: shine 2.5s infinite;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(201,168,76,0.5); }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--white);
+    padding: 18px 44px; border-radius: 12px;
+    font-weight: 600; font-size: 1rem;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center;
+    margin-top: 72px;
+    animation: fadeInUp 0.8s ease 0.4s both;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-size: 2.5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    display: block;
+  }
+  .hero-stat .label { font-size: 0.8rem; color: var(--gray); margin-top: 4px; }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; padding: 14px 0;
+    position: relative; z-index: 1;
+  }
+  .ticker {
+    display: flex; gap: 60px;
+    animation: ticker 30s linear infinite;
+    width: max-content;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+  }
+  .ticker-item .win { color: var(--green); }
+  .ticker-item .odds { color: var(--gold); }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--gold); font-size: 0.75rem;
+    font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900; letter-spacing: -1px;
+    line-height: 1.1; margin-bottom: 20px;
+  }
+  .section-subtitle {
+    font-size: 1.05rem; color: var(--gray);
+    max-width: 560px; line-height: 1.7;
+  }
+
+  /* HOW IT WORKS */
+  .how {
+    padding: 120px 5%;
+    background: linear-gradient(180deg, transparent 0%, rgba(201,168,76,0.03) 50%, transparent 100%);
+  }
+  .how-header { text-align: center; margin-bottom: 80px; }
+  .how-header .section-subtitle { margin: 0 auto; }
+
+  .how-steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 32px; max-width: 1100px; margin: 0 auto;
+  }
+
+  .how-step {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 32px; text-align: center;
+    position: relative; overflow: hidden;
+    transition: all 0.4s;
+    backdrop-filter: blur(10px);
+  }
+  .how-step::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .how-step:hover { transform: translateY(-8px); border-color: rgba(201,168,76,0.4); }
+  .how-step:hover::before { opacity: 1; }
+
+  .step-num {
+    font-size: 5rem; font-weight: 900;
+    background: linear-gradient(135deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    line-height: 1; margin-bottom: 8px;
+  }
+  .step-icon { font-size: 2.5rem; margin-bottom: 20px; filter: drop-shadow(0 0 12px rgba(201,168,76,0.4)); }
+  .how-step h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+  .how-step p { color: var(--gray); font-size: 0.9rem; line-height: 1.6; }
+
+  /* SEGMENTS */
+  .segments { padding: 120px 5%; background: var(--dark2); }
+  .segments-header { text-align: center; margin-bottom: 80px; }
+  .segments-header .section-subtitle { margin: 0 auto; }
+
+  .segments-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; max-width: 1100px; margin: 0 auto;
+  }
+
+  .segment-card {
+    border-radius: 24px; padding: 48px 40px;
+    position: relative; overflow: hidden; transition: all 0.4s;
+  }
+  .segment-card::after {
+    content: ''; position: absolute; inset: 0; border-radius: 24px;
+    border: 1px solid transparent; transition: border-color 0.3s;
+  }
+  .segment-card:hover { transform: translateY(-6px) scale(1.01); }
+  .segment-card:hover::after { border-color: rgba(201,168,76,0.4); }
+
+  .seg-1 { background: linear-gradient(135deg, rgba(0,230,118,0.08) 0%, rgba(0,230,118,0.02) 100%); border: 1px solid rgba(0,230,118,0.15); }
+  .seg-2 { background: linear-gradient(135deg, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.03) 100%); border: 1px solid rgba(201,168,76,0.2); }
+  .seg-3 { background: linear-gradient(135deg, rgba(26,115,232,0.1) 0%, rgba(26,115,232,0.02) 100%); border: 1px solid rgba(26,115,232,0.2); }
+
+  .seg-emoji { font-size: 3rem; margin-bottom: 24px; display: block; }
+  .seg-tag {
+    display: inline-block; padding: 4px 14px; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .seg-1 .seg-tag { background: rgba(0,230,118,0.15); color: var(--green); }
+  .seg-2 .seg-tag { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .seg-3 .seg-tag { background: rgba(26,115,232,0.15); color: #64B5F6; }
+
+  .segment-card h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; }
+  .segment-card p { color: var(--gray); line-height: 1.7; margin-bottom: 24px; font-size: 0.95rem; }
+
+  .seg-benefits { list-style: none; }
+  .seg-benefits li {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.88rem; color: rgba(255,255,255,0.85);
+  }
+  .seg-benefits li:last-child { border-bottom: none; }
+  .seg-benefits li::before { content: '✓'; color: var(--green); font-weight: 800; flex-shrink: 0; }
+
+  /* OFFER */
+  .offer {
+    padding: 120px 5%; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .offer::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .offer-box {
+    max-width: 900px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 32px; padding: 72px 60px;
+    position: relative; overflow: hidden;
+  }
+  .offer-box::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+
+  .offer-crown {
+    font-size: 4rem; margin-bottom: 24px;
+    filter: drop-shadow(0 0 20px rgba(201,168,76,0.6));
+    animation: float 3s ease-in-out infinite; display: block;
+  }
+  .offer-box h2 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900; letter-spacing: -1px;
+    margin-bottom: 20px; line-height: 1.1;
+  }
+  .offer-highlight {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .offer-box p { font-size: 1.1rem; color: var(--gray); max-width: 560px; margin: 0 auto 48px; line-height: 1.7; }
+
+  .offer-features { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; margin-bottom: 48px; }
+  .offer-feature {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 24px 28px; min-width: 160px;
+  }
+  .offer-feature .of-num {
+    font-size: 2.5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    display: block; line-height: 1;
+  }
+  .offer-feature .of-label { font-size: 0.8rem; color: var(--gray); margin-top: 6px; }
+
+  .offer-timer {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 100px; padding: 8px 20px;
+    font-size: 0.82rem; color: #FCA5A5; font-weight: 600; margin-bottom: 40px;
+  }
+  .offer-timer .dot { width: 6px; height: 6px; border-radius: 50%; background: #EF4444; animation: pulse 1.5s infinite; }
+
+  /* WINS */
+  .wins { padding: 120px 5%; background: var(--dark2); }
+  .wins-header { text-align: center; margin-bottom: 60px; }
+
+  .wins-scroll {
+    display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: var(--gold) transparent;
+    max-width: 1300px; margin: 0 auto; cursor: grab;
+  }
+  .wins-scroll:active { cursor: grabbing; }
+
+  .win-card {
+    flex-shrink: 0; width: 260px;
+    background: var(--dark3);
+    border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: all 0.4s;
+  }
+  .win-card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(201,168,76,0.5); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+
+  .win-card-img { height: 180px; position: relative; overflow: hidden; }
+  .fake-screenshot {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    padding: 16px; position: relative;
+  }
+
+  .bk-1 { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
+  .bk-2 { background: linear-gradient(135deg, #0f2027 0%, #203a43 100%); }
+  .bk-3 { background: linear-gradient(135deg, #1a0533 0%, #16022e 100%); }
+  .bk-4 { background: linear-gradient(135deg, #001f3f 0%, #003366 100%); }
+  .bk-5 { background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%); }
+  .bk-6 { background: linear-gradient(135deg, #0a0e1a 0%, #0d1530 100%); }
+
+  .bk-logo {
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 1px;
+    margin-bottom: 12px; padding: 4px 10px; border-radius: 4px;
+    display: inline-block; width: fit-content;
+  }
+  .bk-1 .bk-logo { background: #ff6b00; color: white; }
+  .bk-2 .bk-logo { background: #00a651; color: white; }
+  .bk-3 .bk-logo { background: #7b0099; color: white; }
+  .bk-4 .bk-logo { background: #0066cc; color: white; }
+  .bk-5 .bk-logo { background: #e4002b; color: white; }
+  .bk-6 .bk-logo { background: #ff9000; color: black; }
+
+  .bet-row {
+    background: rgba(255,255,255,0.06); border-radius: 6px;
+    padding: 8px 10px; margin-bottom: 6px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .bet-teams { font-size: 0.62rem; color: rgba(255,255,255,0.8); font-weight: 600; }
+  .bet-odds { font-size: 0.75rem; color: var(--gold); font-weight: 800; }
+  .bet-result { font-size: 0.6rem; font-weight: 800; padding: 2px 6px; border-radius: 3px; }
+  .won { background: rgba(0,230,118,0.2); color: var(--green); }
+  .win-amount {
+    position: absolute; bottom: 12px; right: 12px;
+    background: linear-gradient(135deg, var(--green-dark), var(--green));
+    color: var(--dark); font-size: 0.9rem; font-weight: 900;
+    padding: 6px 14px; border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,230,118,0.4);
+  }
+
+  .win-card-info { padding: 16px 18px; }
+  .win-card-info .sport { font-size: 0.7rem; color: var(--gold); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .win-card-info h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+  .win-card-info .roi { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--green); font-weight: 600; }
+
+  /* PHOTO TESTIMONIALS */
+  .photo-testimonials { padding: 120px 5%; background: var(--dark2); }
+  .pt-header { text-align: center; margin-bottom: 64px; }
+
+  .photo-t-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .photo-t-card {
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 3/4;
+    cursor: default;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .photo-t-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.7); }
+
+  .photo-t-img {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center top;
+    transition: transform 0.5s ease;
+  }
+  .photo-t-card:hover .photo-t-img { transform: scale(1.04); }
+
+  /* dark gradient so bubble text is always readable */
+  .photo-t-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 30%,
+      rgba(0,0,0,0.15) 50%,
+      rgba(0,0,0,0.75) 100%
+    );
+    pointer-events: none;
+  }
+
+  .photo-t-bubble {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    z-index: 2;
+    background: rgba(255,255,255,0.13);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    padding: 22px 22px 24px;
+    /* speech-bubble tail */
+    margin: 0 12px;
+  }
+  .photo-t-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -14px; left: 40px;
+    width: 0; height: 0;
+    border-left: 12px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 14px solid rgba(255,255,255,0.13);
+  }
+
+  .photo-t-bubble p {
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.95);
+    margin-bottom: 12px;
+    font-style: normal;
+  }
+  .photo-t-name {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  @media (max-width: 768px) {
+    .photo-t-grid { grid-template-columns: 1fr; }
+    .photo-t-card { aspect-ratio: 4/5; }
+  }
+
+  /* PROOFS */
+  .proofs { padding: 120px 5%; background: var(--dark3); }
+  .proofs-header { text-align: center; margin-bottom: 48px; }
+
+  .proofs-tabs {
+    display: flex; gap: 8px; justify-content: center;
+    margin-bottom: 32px; flex-wrap: wrap;
+  }
+  .proof-tab {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--gray); border-radius: 8px;
+    padding: 10px 24px; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .proof-tab.active, .proof-tab:hover {
+    background: rgba(201,168,76,0.12);
+    border-color: var(--gold); color: var(--gold);
+  }
+
+  .proof-table-wrap { display: none; max-width: 1200px; margin: 0 auto; }
+  .proof-table-wrap.active { display: block; }
+
+  .proof-table {
+    background: #ffffff;
+    border-radius: 16px; overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    font-size: 0.82rem;
+  }
+
+  .pt-head {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 0.8fr 0.8fr 0.7fr 1fr 0.6fr;
+    background: #f5f6fa; border-bottom: 2px solid #e8e8e8;
+    padding: 12px 20px; gap: 12px;
+    color: #666; font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  .pt-row {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr 0.8fr 0.8fr 0.7fr 1fr 0.6fr;
+    padding: 14px 20px; gap: 12px;
+    border-bottom: 1px solid #f0f0f0;
+    align-items: center; transition: background 0.2s;
+  }
+  .pt-row:last-child { border-bottom: none; }
+  .pt-row:hover { background: #fafbff; }
+
+  .pt-cell { color: #333; font-size: 0.8rem; line-height: 1.4; }
+
+  .pt-game { display: flex; flex-direction: column; gap: 2px; }
+  .pt-num { color: #999; font-size: 0.7rem; }
+  .pt-league { color: #2196F3; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; }
+  .pt-teams { color: #222; font-weight: 600; font-size: 0.82rem; }
+
+  .pt-win-amt { color: #2e7d32; font-weight: 700; }
+
+  .pt-status {
+    display: inline-block; font-size: 0.75rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 4px;
+  }
+  .pt-status.win { background: #e8f5e9; color: #2e7d32; }
+  .pt-status.loss { background: #fce4ec; color: #c62828; }
+
+  .pt-odd {
+    display: inline-block; min-width: 52px; text-align: center;
+    font-size: 0.85rem; font-weight: 800;
+    padding: 6px 10px; border-radius: 6px; color: #fff;
+  }
+  .pt-odd.green { background: #43a047; }
+  .pt-odd.red { background: #e57373; }
+
+  .proofs-note {
+    text-align: center; margin-top: 28px;
+    font-size: 0.78rem; color: rgba(156,163,175,0.6);
+    font-style: italic; max-width: 600px; margin-left: auto; margin-right: auto;
+  }
+
+  @media (max-width: 768px) {
+    .pt-head { display: none; }
+    .pt-row {
+      grid-template-columns: 1fr 1fr;
+      padding: 14px 16px; gap: 6px;
+    }
+    .pt-game { grid-column: 1 / -1; }
+    .pt-cell:nth-child(7) { grid-column: 1 / -1; }
+  }
+
+  /* TESTIMONIALS */
+  .testimonials { padding: 120px 5%; }
+  .testimonials-header { text-align: center; margin-bottom: 80px; }
+
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; max-width: 1100px; margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 20px; padding: 36px 32px;
+    position: relative; overflow: hidden; transition: all 0.4s;
+    backdrop-filter: blur(10px);
+  }
+  .testimonial-card::before {
+    content: '"'; position: absolute; top: 10px; right: 24px;
+    font-size: 8rem; color: rgba(201,168,76,0.08);
+    font-family: Georgia, serif; line-height: 1; pointer-events: none;
+  }
+  .testimonial-card:hover { transform: translateY(-6px); border-color: rgba(201,168,76,0.35); }
+
+  .stars { font-size: 1rem; margin-bottom: 20px; letter-spacing: 2px; }
+  .testimonial-card p { color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 28px; font-size: 0.95rem; font-style: italic; }
+
+  .t-author { display: flex; align-items: center; gap: 14px; }
+  .t-avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: 800; flex-shrink: 0;
+    border: 2px solid rgba(201,168,76,0.3);
+  }
+  .av1 { background: linear-gradient(135deg, #667eea, #764ba2); }
+  .av2 { background: linear-gradient(135deg, #f093fb, #f5576c); }
+  .av3 { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .av4 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+  .av5 { background: linear-gradient(135deg, #fa709a, #fee140); }
+  .av6 { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
+
+  .t-info .name { font-weight: 700; font-size: 0.95rem; }
+  .t-info .city { font-size: 0.78rem; color: var(--gray); margin-top: 2px; }
+  .t-info .badge {
+    display: inline-block; font-size: 0.65rem; font-weight: 700; letter-spacing: 1px;
+    padding: 2px 10px; border-radius: 100px;
+    background: rgba(201,168,76,0.15); color: var(--gold);
+    margin-top: 4px; text-transform: uppercase;
+  }
+
+  /* STATS */
+  .stats-bar {
+    padding: 80px 5%;
+    background: linear-gradient(90deg, rgba(201,168,76,0.05), rgba(201,168,76,0.02), rgba(201,168,76,0.05));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats-inner {
+    display: flex; gap: 0; justify-content: center;
+    max-width: 1100px; margin: 0 auto; flex-wrap: wrap;
+  }
+  .stat-item {
+    flex: 1; min-width: 180px; text-align: center;
+    padding: 24px 20px; border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-size: 3rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    display: block; line-height: 1.1;
+  }
+  .stat-label { font-size: 0.82rem; color: var(--gray); margin-top: 8px; }
+
+  /* FORM */
+  .contact { padding: 120px 5%; background: var(--dark2); text-align: center; }
+  .contact-header { margin-bottom: 60px; }
+  .contact-header .section-subtitle { margin: 0 auto; }
+
+  .form-wrap {
+    max-width: 560px; margin: 0 auto;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 28px; padding: 56px 48px;
+    position: relative; overflow: hidden;
+    backdrop-filter: blur(20px);
+  }
+  .form-wrap::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+  }
+
+  .form-group { margin-bottom: 20px; text-align: left; }
+  .form-group label {
+    display: block; font-size: 0.82rem; color: var(--gray);
+    font-weight: 600; margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .form-group input {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px; padding: 16px 20px;
+    color: var(--white); font-size: 1rem;
+    transition: all 0.3s; outline: none;
+  }
+  .form-group input::placeholder { color: rgba(255,255,255,0.25); }
+  .form-group input:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+    box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+  }
+
+  .form-privacy { font-size: 0.75rem; color: var(--gray); text-align: center; margin-bottom: 24px; line-height: 1.5; }
+
+  .btn-form {
+    width: 100%; position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    color: var(--dark); padding: 20px; border-radius: 14px;
+    font-weight: 900; font-size: 1.05rem;
+    border: none; cursor: pointer;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.4);
+    transition: all 0.3s; letter-spacing: 0.5px;
+  }
+  .btn-form::before {
+    content: ''; position: absolute; top: 0; left: -100%;
+    width: 70%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    animation: shine 2s infinite 1s;
+  }
+  .btn-form:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(201,168,76,0.55); }
+  .btn-form:active { transform: translateY(0); }
+
+  .form-guarantee { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 24px; font-size: 0.78rem; color: var(--gray); flex-wrap: wrap; }
+
+  /* FAQ */
+  .faq { padding: 120px 5%; }
+  .faq-header { text-align: center; margin-bottom: 60px; }
+  .faq-list { max-width: 760px; margin: 0 auto; }
+
+  .faq-item {
+    border: 1px solid var(--border); border-radius: 16px;
+    margin-bottom: 12px; overflow: hidden; transition: border-color 0.3s;
+  }
+  .faq-item.open { border-color: rgba(201,168,76,0.4); }
+
+  .faq-q {
+    padding: 24px 28px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; font-weight: 600; font-size: 0.95rem; transition: background 0.2s;
+  }
+  .faq-q:hover { background: rgba(255,255,255,0.03); }
+
+  .faq-arrow {
+    width: 24px; height: 24px; border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 0.7rem; flex-shrink: 0; transition: transform 0.3s;
+  }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  .faq-a {
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+    padding: 0 28px; color: var(--gray); font-size: 0.9rem; line-height: 1.7;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding: 0 28px 24px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark2); border-top: 1px solid var(--border);
+    padding: 60px 5% 40px; text-align: center;
+  }
+  .footer-logo { font-size: 1.6rem; font-weight: 900; margin-bottom: 12px; }
+  .footer-logo span { color: var(--gold); }
+  footer p { color: var(--gray); font-size: 0.82rem; line-height: 1.8; max-width: 500px; margin: 0 auto 8px; }
+  .footer-disclaimer {
+    font-size: 0.72rem; color: rgba(156,163,175,0.5);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 24px; margin-top: 24px; line-height: 1.6;
+  }
+
+  /* FLOATING CTA */
+  .floating-cta {
+    position: fixed; bottom: 32px; right: 32px; z-index: 200;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  .floating-btn {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: var(--dark); border: none; border-radius: 16px;
+    padding: 16px 28px; font-weight: 800; font-size: 0.9rem;
+    cursor: pointer; display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.5);
+    transition: all 0.3s; position: relative; overflow: hidden;
+    text-decoration: none; animation: glow 3s infinite;
+  }
+  .floating-btn::before {
+    content: ''; position: absolute; top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shine 3s infinite;
+  }
+  .floating-btn:hover { transform: translateY(-4px) scale(1.02); }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none; text-align: center; padding: 32px;
+    animation: fadeInUp 0.5s ease;
+  }
+  .success-msg .check { font-size: 4rem; margin-bottom: 16px; display: block; }
+  .success-msg h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 12px; }
+  .success-msg p { color: var(--gray); }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .reveal-scale { opacity: 0; transform: scale(0.85); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.6; transform:scale(0.85); } }
+  @keyframes shine { 0% { left:-100%; } 100% { left:200%; } }
+  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+  @keyframes ticker { 0% { transform:translateX(0); } 100% { transform:translateX(-50%); } }
+  @keyframes glow { 0%,100% { box-shadow:0 0 20px rgba(201,168,76,0.3); } 50% { box-shadow:0 0 40px rgba(201,168,76,0.7); } }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2.4rem; letter-spacing: -1px; }
+    .how-steps, .segments-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .offer-box { padding: 48px 24px; }
+    .form-wrap { padding: 40px 24px; }
+    .stats-inner { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+    .floating-cta { bottom: 16px; right: 16px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">⚡</div>
+    Prognose<span>AI</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#provas">Provas</a></li>
+    <li><a href="#testemunhos">Testemunhos</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contacto" class="nav-cta">Começar Grátis →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid" id="hero-grid"></div>
+  <div style="position:relative; z-index:2; width:100%">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Inteligência Artificial · Precisão de 89.3%
+    </div>
+    <h1>
+      Previsões Desportivas<br>
+      com <span class="gold-text">IA de Classe Mundial</span>
+    </h1>
+    <p>
+      O nosso sistema de inteligência artificial analisa mais de 50 variáveis em tempo real e entrega previsões com a maior taxa de acerto do mercado.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contacto" class="btn-primary">🎯 Obter 3 Previsões Grátis</a>
+      <a href="#como-funciona" class="btn-secondary">▶ Como funciona</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num" data-count="89">0</span>%
+        <span class="label">Taxa de Acerto</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" data-count="4200">0</span>+
+        <span class="label">Clientes Ativos</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" data-count="3">0</span>
+        <span class="label">Previsões Grátis / Dia</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num" data-count="31">0</span>
+        <span class="label">Dias de Acesso</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item">⚽ <span>Benfica — Sporting</span> <span class="win">GANHOU</span> <span class="odds">2.15</span></div>
+    <div class="ticker-item">🎾 <span>Alcaraz — Djokovic</span> <span class="win">GANHOU</span> <span class="odds">1.85</span></div>
+    <div class="ticker-item">🏀 <span>Lakers — Boston</span> <span class="win">GANHOU</span> <span class="odds">1.72</span></div>
+    <div class="ticker-item">⚽ <span>Man City — Arsenal</span> <span class="win">GANHOU</span> <span class="odds">2.40</span></div>
+    <div class="ticker-item">🏈 <span>Chiefs — Eagles</span> <span class="win">GANHOU</span> <span class="odds">1.90</span></div>
+    <div class="ticker-item">⚽ <span>Real Madrid — Barça</span> <span class="win">GANHOU</span> <span class="odds">3.10</span></div>
+    <div class="ticker-item">🎾 <span>Medvedev — Zverev</span> <span class="win">GANHOU</span> <span class="odds">2.05</span></div>
+    <div class="ticker-item">⚽ <span>PSG — Bayern</span> <span class="win">GANHOU</span> <span class="odds">2.65</span></div>
+    <div class="ticker-item">⚽ <span>Benfica — Sporting</span> <span class="win">GANHOU</span> <span class="odds">2.15</span></div>
+    <div class="ticker-item">🎾 <span>Alcaraz — Djokovic</span> <span class="win">GANHOU</span> <span class="odds">1.85</span></div>
+    <div class="ticker-item">🏀 <span>Lakers — Boston</span> <span class="win">GANHOU</span> <span class="odds">1.72</span></div>
+    <div class="ticker-item">⚽ <span>Man City — Arsenal</span> <span class="win">GANHOU</span> <span class="odds">2.40</span></div>
+    <div class="ticker-item">🏈 <span>Chiefs — Eagles</span> <span class="win">GANHOU</span> <span class="odds">1.90</span></div>
+    <div class="ticker-item">⚽ <span>Real Madrid — Barça</span> <span class="win">GANHOU</span> <span class="odds">3.10</span></div>
+    <div class="ticker-item">🎾 <span>Medvedev — Zverev</span> <span class="win">GANHOU</span> <span class="odds">2.05</span></div>
+    <div class="ticker-item">⚽ <span>PSG — Bayern</span> <span class="win">GANHOU</span> <span class="odds">2.65</span></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="como-funciona">
+  <div class="how-header reveal">
+    <div class="section-label">Processo</div>
+    <h2 class="section-title">Como a IA Funciona</h2>
+    <p class="section-subtitle">O nosso algoritmo foi treinado com dados de mais de 2 milhões de jogos e identifica padrões invisíveis ao olho humano.</p>
+  </div>
+  <div class="how-steps">
+    <div class="how-step reveal" style="transition-delay:0.1s">
+      <div class="step-num">01</div>
+      <div class="step-icon">🔍</div>
+      <h3>Recolha de Dados</h3>
+      <p>A IA processa estatísticas, condições climáticas, lesões, histórico de confrontos e mais de 50 variáveis em tempo real.</p>
+    </div>
+    <div class="how-step reveal" style="transition-delay:0.2s">
+      <div class="step-num">02</div>
+      <div class="step-icon">🧠</div>
+      <h3>Análise Neural</h3>
+      <p>Redes neurais profundas identificam padrões ocultos nos dados — superiores a qualquer análise humana.</p>
+    </div>
+    <div class="how-step reveal" style="transition-delay:0.3s">
+      <div class="step-num">03</div>
+      <div class="step-icon">📊</div>
+      <h3>Cálculo de Probabilidades</h3>
+      <p>São geradas probabilidades precisas para cada resultado possível, com índice de confiança e valor da odd calculados.</p>
+    </div>
+    <div class="how-step reveal" style="transition-delay:0.4s">
+      <div class="step-num">04</div>
+      <div class="step-icon">🏆</div>
+      <h3>Previsão Entregue</h3>
+      <p>Apenas previsões com confiança superior a 85% chegam até ti — com análise detalhada e aposta recomendada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-count="89">0</span>%
+      <div class="stat-label">Taxa de acerto média</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.1s">
+      <span class="stat-num" data-count="4200">0</span>+
+      <div class="stat-label">Membros satisfeitos</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.2s">
+      <span class="stat-num" data-count="50">0</span>+
+      <div class="stat-label">Variáveis analisadas</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.3s">
+      <span class="stat-num" data-count="2000000">0</span>+
+      <div class="stat-label">Jogos de treino da IA</div>
+    </div>
+    <div class="stat-item reveal" style="transition-delay:0.4s">
+      <span class="stat-num" data-count="24">0</span>/7
+      <div class="stat-label">Monitorização contínua</div>
+    </div>
+  </div>
+</div>
+
+<!-- SEGMENTS -->
+<section class="segments" id="segmentos">
+  <div class="segments-header reveal">
+    <div class="section-label">Para Quem É</div>
+    <h2 class="section-title">O PrognoseAI é para Ti</h2>
+    <p class="section-subtitle">Independentemente do teu nível de experiência, a nossa IA adapta-se ao teu perfil.</p>
+  </div>
+  <div class="segments-grid">
+    <div class="segment-card seg-1 reveal" style="transition-delay:0.1s">
+      <span class="seg-emoji">🚀</span>
+      <div class="seg-tag">Iniciante</div>
+      <h3>Novo no Mundo das Apostas?</h3>
+      <p>Começa com o pé direito. A nossa IA elimina a curva de aprendizagem — recebes previsões prontas a usar sem precisares de ser especialista.</p>
+      <ul class="seg-benefits">
+        <li>Explicações detalhadas de cada aposta</li>
+        <li>Guia de gestão de bankroll incluído</li>
+        <li>Suporte dedicado 24/7</li>
+        <li>Começa sem risco com 3 grátis/dia</li>
+      </ul>
+    </div>
+    <div class="segment-card seg-2 reveal" style="transition-delay:0.2s">
+      <span class="seg-emoji">💎</span>
+      <div class="seg-tag">Experiente</div>
+      <h3>Já Apostas Regularmente?</h3>
+      <p>Eleva o teu jogo ao próximo nível. A nossa IA vê padrões que os humanos não conseguem, aumentando a tua margem de lucro de forma consistente.</p>
+      <ul class="seg-benefits">
+        <li>Análise profunda de value bets</li>
+        <li>Dados estatísticos avançados</li>
+        <li>Odds em tempo real</li>
+        <li>ROI médio de +34% ao mês</li>
+      </ul>
+    </div>
+    <div class="segment-card seg-3 reveal" style="transition-delay:0.3s">
+      <span class="seg-emoji">🔬</span>
+      <div class="seg-tag">Cético</div>
+      <h3>Não Acreditas em "Tipsters"?</h3>
+      <p>Tens razão em ser cético. É por isso que não pedimos confiança cega — pedimos apenas que testes. 3 previsões grátis por dia, sem compromisso.</p>
+      <ul class="seg-benefits">
+        <li>Histórico verificável e transparente</li>
+        <li>Zero compromisso inicial</li>
+        <li>Dados e metodologia abertos</li>
+        <li>Os resultados falam por si</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer" id="oferta">
+  <div class="offer-box reveal-scale">
+    <span class="offer-crown">👑</span>
+    <div class="section-label" style="justify-content:center">Oferta Exclusiva</div>
+    <h2>
+      <span class="offer-highlight">3 Previsões Grátis</span><br>
+      Todos os Dias Durante 1 Mês
+    </h2>
+    <p>Recebe as melhores previsões da nossa IA diretamente no teu telemóvel. Sem cartão de crédito. Sem compromisso. Começa hoje.</p>
+    <div class="offer-features">
+      <div class="offer-feature">
+        <span class="of-num">3</span>
+        <div class="of-label">Previsões / Dia</div>
+      </div>
+      <div class="offer-feature">
+        <span class="of-num">31</span>
+        <div class="of-label">Dias de Acesso</div>
+      </div>
+      <div class="offer-feature">
+        <span class="of-num">89%</span>
+        <div class="of-label">Taxa de Acerto</div>
+      </div>
+      <div class="offer-feature">
+        <span class="of-num">0€</span>
+        <div class="of-label">Custo Inicial</div>
+      </div>
+    </div>
+    <div class="offer-timer">
+      <span class="dot"></span>
+      Apenas <strong id="spots-left">23</strong> vagas disponíveis hoje
+    </div>
+    <a href="#contacto" class="btn-primary" style="font-size:1.1rem; padding:20px 56px;">🎯 Quero Previsões Grátis Agora</a>
+  </div>
+</section>
+
+<!-- WINS GALLERY -->
+<section class="wins" id="resultados">
+  <div class="wins-header reveal">
+    <div class="section-label">Resultados Reais</div>
+    <h2 class="section-title">Previsões Vencedoras</h2>
+    <p style="color:var(--gray); margin-top:12px">Capturas de ecrã reais de clientes satisfeitos nas principais casas de apostas</p>
+  </div>
+  <div class="wins-scroll" id="wins-scroll">
+    <div class="win-card">
+      <div class="win-card-img">
+        <div class="fake-screenshot bk-1">
+          <div class="bk-logo">bet365</div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Benfica vs Sporting</div><div style="font-size:0.6rem;color:#888;margin-top:2px">Liga Portugal · 1X2</div></div>
+            <div style="text-align:right"><div class="bet-odds">2.15</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Man City vs Arsenal</div><div style="font-size:0.6rem;color:#888;margin-top:2px">Premier League · 1X2</div></div>
+            <div style="text-align:right"><div class="bet-odds">1.85</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="win-amount">+€347</div>
+        </div>
+      </div>
+      <div class="win-card-info">
+        <div class="sport">⚽ FUTEBOL</div>
+        <h4>Acumulador duplo</h4>
+        <div class="roi">📈 Lucro: +€347 (3.97x)</div>
+      </div>
+    </div>
+    <div class="win-card">
+      <div class="win-card-img">
+        <div class="fake-screenshot bk-2">
+          <div class="bk-logo">Betway</div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Alcaraz vs Djokovic</div><div style="font-size:0.6rem;color:#888;margin-top:2px">Roland Garros · ML</div></div>
+            <div style="text-align:right"><div class="bet-odds">2.40</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Rublev vs Fritz</div><div style="font-size:0.6rem;color:#888;margin-top:2px">ATP · Over 3.5 sets</div></div>
+            <div style="text-align:right"><div class="bet-odds">1.70</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="win-amount">+€512</div>
+        </div>
+      </div>
+      <div class="win-card-info">
+        <div class="sport">🎾 TÉNIS</div>
+        <h4>Combinada dupla</h4>
+        <div class="roi">📈 Lucro: +€512 (4.08x)</div>
+      </div>
+    </div>
+    <div class="win-card">
+      <div class="win-card-img">
+        <div class="fake-screenshot bk-3">
+          <div class="bk-logo">Unibet</div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Lakers vs Celtics</div><div style="font-size:0.6rem;color:#888;margin-top:2px">NBA · Handicap</div></div>
+            <div style="text-align:right"><div class="bet-odds">1.90</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Nuggets vs Warriors</div><div style="font-size:0.6rem;color:#888;margin-top:2px">NBA · Over 218.5</div></div>
+            <div style="text-align:right"><div class="bet-odds">1.88</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="win-amount">+€284</div>
+        </div>
+      </div>
+      <div class="win-card-info">
+        <div class="sport">🏀 BASQUETEBOL</div>
+        <h4>Dupla NBA</h4>
+        <div class="roi">📈 Lucro: +€284 (3.57x)</div>
+      </div>
+    </div>
+    <div class="win-card">
+      <div class="win-card-img">
+        <div class="fake-screenshot bk-4">
+          <div class="bk-logo">Sportsbet</div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Real Madrid vs Barça</div><div style="font-size:0.6rem;color:#888;margin-top:2px">La Liga · BTTS</div></div>
+            <div style="text-align:right"><div class="bet-odds">1.65</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="bet-row">
+            <div><div class="bet-teams">PSG vs Bayern</div><div style="font-size:0.6rem;color:#888;margin-top:2px">UCL · Over 2.5</div></div>
+            <div style="text-align:right"><div class="bet-odds">1.75</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="win-amount">+€891</div>
+        </div>
+      </div>
+      <div class="win-card-info">
+        <div class="sport">⚽ CHAMPIONS</div>
+        <h4>Dupla grande liga</h4>
+        <div class="roi">📈 Lucro: +€891 (2.88x)</div>
+      </div>
+    </div>
+    <div class="win-card">
+      <div class="win-card-img">
+        <div class="fake-screenshot bk-5">
+          <div class="bk-logo">Betclic</div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Chiefs vs Eagles</div><div style="font-size:0.6rem;color:#888;margin-top:2px">NFL · 1X2</div></div>
+            <div style="text-align:right"><div class="bet-odds">2.10</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Cowboys vs 49ers</div><div style="font-size:0.6rem;color:#888;margin-top:2px">NFL · Handicap -3.5</div></div>
+            <div style="text-align:right"><div class="bet-odds">1.95</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="win-amount">+€620</div>
+        </div>
+      </div>
+      <div class="win-card-info">
+        <div class="sport">🏈 NFL</div>
+        <h4>Dupla americana</h4>
+        <div class="roi">📈 Lucro: +€620 (4.09x)</div>
+      </div>
+    </div>
+    <div class="win-card">
+      <div class="win-card-img">
+        <div class="fake-screenshot bk-6">
+          <div class="bk-logo">Bwin</div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Porto vs Braga</div><div style="font-size:0.6rem;color:#888;margin-top:2px">Liga Portugal · 1X2</div></div>
+            <div style="text-align:right"><div class="bet-odds">1.72</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="bet-row">
+            <div><div class="bet-teams">Sporting vs Guimarães</div><div style="font-size:0.6rem;color:#888;margin-top:2px">Taça · Over 2.5</div></div>
+            <div style="text-align:right"><div class="bet-odds">1.68</div><div class="bet-result won">WIN</div></div>
+          </div>
+          <div class="win-amount">+€193</div>
+        </div>
+      </div>
+      <div class="win-card-info">
+        <div class="sport">⚽ PORTUGAL</div>
+        <h4>Dupla nacional</h4>
+        <div class="roi">📈 Lucro: +€193 (2.89x)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOFS -->
+<section class="proofs" id="provas">
+  <div class="proofs-header reveal">
+    <div class="section-label">Histórico Verificável</div>
+    <h2 class="section-title">Resultados Reais da Plataforma</h2>
+    <p class="section-subtitle" style="margin:12px auto 0">Capturas diretas do histórico de apostas — transparência total, sem edições</p>
+  </div>
+
+  <div class="proofs-tabs reveal" style="transition-delay:0.1s">
+    <button class="proof-tab active" onclick="showTab(0)">27 Mar</button>
+    <button class="proof-tab" onclick="showTab(1)">23–26 Mar</button>
+    <button class="proof-tab" onclick="showTab(2)">15–20 Mar</button>
+    <button class="proof-tab" onclick="showTab(3)">01–15 Mar</button>
+  </div>
+
+  <!-- TAB 0 -->
+  <div class="proof-table-wrap active" id="tab-0">
+    <div class="proof-table">
+      <div class="pt-head">
+        <span>Nº / Jogo</span><span>Data e Hora</span><span>Aposta</span><span>Vitória</span><span>Tipo</span><span>Estado</span><span>Odd</span>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79478514431</span><span class="pt-league">CAMPEONATO RUSSO. SUPERLIGA</span><span class="pt-teams">Yenisei Krasnoyarsk — Zenit São Petersburgo</span></div>
+        <div class="pt-cell">27/03/2026<br>05:54</div>
+        <div class="pt-cell">100 EUR</div>
+        <div class="pt-cell pt-win-amt">118 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.18</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79478478341</span><span class="pt-league">CAMPEONATO RUSSO. SUPERLIGA</span><span class="pt-teams">Yenisei Krasnoyarsk — Zenit São Petersburgo</span></div>
+        <div class="pt-cell">27/03/2026<br>05:52</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">59 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.18</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79478561179</span><span class="pt-league">AMIGÁVEIS. SELEÇÕES NACIONAIS</span><span class="pt-teams">Espanha — Sérvia</span></div>
+        <div class="pt-cell">27/03/2026<br>05:55</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">60.25 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.205</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79478569667</span><span class="pt-league">AMIGÁVEIS. SELEÇÕES NACIONAIS</span><span class="pt-teams">England — Uruguai</span></div>
+        <div class="pt-cell">27/03/2026<br>05:55</div>
+        <div class="pt-cell">55 EUR</div>
+        <div class="pt-cell">—</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status loss">Derrota</span></div>
+        <div class="pt-cell"><span class="pt-odd red">1.512</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79478469695</span><span class="pt-league">NCAA</span><span class="pt-teams">Barry Buccaneers — Webber International</span></div>
+        <div class="pt-cell">27/03/2026<br>05:52</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">60.3 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.206</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="proof-table-wrap" id="tab-1">
+    <div class="proof-table">
+      <div class="pt-head">
+        <span>Nº / Jogo</span><span>Data e Hora</span><span>Aposta</span><span>Vitória</span><span>Tipo</span><span>Estado</span><span>Odd</span>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79426385161</span><span class="pt-league">COPA DA ARGENTINA</span><span class="pt-teams">Atletico Tucuman — Club Sportivo Barracas</span></div>
+        <div class="pt-cell">26/03/2026<br>00:35</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">59.95 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.199</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79426381351</span><span class="pt-league">LIGA DOS CAMPEÕES UEFA. FEMININO</span><span class="pt-teams">Real Madrid (Feminino) — Barcelona (Feminino)</span></div>
+        <div class="pt-cell">26/03/2026<br>00:35</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">62.8 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.256</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79358380485</span><span class="pt-league">CAMPEONATO DA INGLATERRA. LIGA 1</span><span class="pt-teams">Doncaster Rovers — Port Vale</span></div>
+        <div class="pt-cell">23/03/2026<br>23:00</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">85 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.7</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79358326687</span><span class="pt-league">CAMPEONATO RUSSO. SUPERLIGA</span><span class="pt-teams">Lokomotiv Novosibirsk — Belogorie</span></div>
+        <div class="pt-cell">23/03/2026<br>22:59</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">69 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.38</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="proof-table-wrap" id="tab-2">
+    <div class="proof-table">
+      <div class="pt-head">
+        <span>Nº / Jogo</span><span>Data e Hora</span><span>Aposta</span><span>Vitória</span><span>Tipo</span><span>Estado</span><span>Odd</span>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79194599805</span><span class="pt-league">CAMPEONATO ALEMÃO. BUNDESLIGA</span><span class="pt-teams">Bayern de Munique — Union Berlin</span></div>
+        <div class="pt-cell">20/03/2026<br>22:52</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">57.5 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.15</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79087576631</span><span class="pt-league">LIGA DOS CAMPEÕES UEFA</span><span class="pt-teams">Bayern de Munique — Atalanta</span></div>
+        <div class="pt-cell">18/03/2026<br>22:36</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">69 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.38</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79087567131</span><span class="pt-league">LIGA DOS CAMPEÕES UEFA</span><span class="pt-teams">Liverpool — Galatasaray</span></div>
+        <div class="pt-cell">18/03/2026<br>22:36</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">61.5 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.23</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79087558363</span><span class="pt-league">LIGA DOS CAMPEÕES UEFA</span><span class="pt-teams">Barcelona — Newcastle United</span></div>
+        <div class="pt-cell">18/03/2026<br>22:36</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">76.8 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.536</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 79087663583</span><span class="pt-league">CAMPEONATO RUSSO. SUPERLIGA</span><span class="pt-teams">Gorkiy — Dynamo-LO</span></div>
+        <div class="pt-cell">18/03/2026<br>22:38</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">68 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.36</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 78937857741</span><span class="pt-league">PORTUGAL. PRIMEIRA LIGA</span><span class="pt-teams">Porto — Moreirense</span></div>
+        <div class="pt-cell">15/03/2026<br>21:13</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">59 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.18</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="proof-table-wrap" id="tab-3">
+    <div class="proof-table">
+      <div class="pt-head">
+        <span>Nº / Jogo</span><span>Data e Hora</span><span>Aposta</span><span>Vitória</span><span>Tipo</span><span>Estado</span><span>Odd</span>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 78937820117</span><span class="pt-league">CAMPEONATO DA ESPANHA. LA LIGA</span><span class="pt-teams">Barcelona — Sevilla</span></div>
+        <div class="pt-cell">15/03/2026<br>21:13</div>
+        <div class="pt-cell">50 EUR</div>
+        <div class="pt-cell pt-win-amt">67.2 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.344</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 78141539833</span><span class="pt-league">CAMPEONATO DO EQUADOR. SÉRIE A</span><span class="pt-teams">Emelec — Delfin</span></div>
+        <div class="pt-cell">01/03/2026<br>07:04</div>
+        <div class="pt-cell">25 EUR</div>
+        <div class="pt-cell pt-win-amt">88 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">3.52</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 78141528761</span><span class="pt-league">CAMPEONATO DO EQUADOR. SÉRIE A</span><span class="pt-teams">Emelec — Delfin</span></div>
+        <div class="pt-cell">01/03/2026<br>07:04</div>
+        <div class="pt-cell">25 EUR</div>
+        <div class="pt-cell">—</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status loss">Derrota</span></div>
+        <div class="pt-cell"><span class="pt-odd red">1.736</span></div>
+      </div>
+      <div class="pt-row">
+        <div class="pt-cell pt-game"><span class="pt-num">№ 78141585897</span><span class="pt-league">CAMPEONATO DO CHILE. 1ª DIVISÃO</span><span class="pt-teams">Palestino — O'Higgins</span></div>
+        <div class="pt-cell">01/03/2026<br>07:05</div>
+        <div class="pt-cell">25 EUR</div>
+        <div class="pt-cell pt-win-amt">32.4 EUR</div>
+        <div class="pt-cell">Simples</div>
+        <div class="pt-cell"><span class="pt-status win">Vitória</span></div>
+        <div class="pt-cell"><span class="pt-odd green">1.296</span></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="proofs-note reveal">* Histórico real exportado da plataforma de apostas. Derrota incluída — porque a transparência é o nosso maior argumento.</p>
+</section>
+
+<!-- PHOTO TESTIMONIALS -->
+<section class="photo-testimonials" id="testemunhos-foto">
+  <div class="pt-header reveal">
+    <div class="section-label">Membros Reais</div>
+    <h2 class="section-title">O Que Dizem os Nossos Membros</h2>
+    <p class="section-subtitle" style="margin:12px auto 0">Histórias reais de pessoas reais de Portugal</p>
+  </div>
+
+  <div class="photo-t-grid">
+
+    <div class="photo-t-card reveal" style="transition-delay:0.05s">
+      <div class="photo-t-img" style="background-image:url('images/t1.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>Sempre fui cético em relação a previsões desportivas. Já tinha perdido dinheiro antes com outros serviços. Decidi experimentar este porque o primeiro mês era grátis e não precisava de pagar adiantado. Em três semanas percebi a diferença — 8 de 10 previsões passaram. Pela primeira vez sinto que tenho uma vantagem real.</p>
+        <span class="photo-t-name">João Ferreira, Lisboa</span>
+      </div>
+    </div>
+
+    <div class="photo-t-card reveal" style="transition-delay:0.1s">
+      <div class="photo-t-img" style="background-image:url('images/t2.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>Aposto no futebol há 5 anos. Sabia analisar, conhecia as equipas, mas nunca consegui ter um resultado estável no final do mês. Com este serviço percebi o que me faltava — a IA vê detalhes que eu simplesmente não consigo ver a tempo. O ROI no primeiro mês surpreendeu-me. Nunca pensei que fosse tão consistente.</p>
+        <span class="photo-t-name">Ricardo Sousa, Porto</span>
+      </div>
+    </div>
+
+    <div class="photo-t-card reveal" style="transition-delay:0.15s">
+      <div class="photo-t-img" style="background-image:url('images/t3.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>Recebi as primeiras 3 previsões numa segunda-feira de manhã. Pensei: vamos ver. As três passaram. Na semana seguinte — duas em três. Ao fim do mês tinha um lucro real na conta. O que mais me impressionou foi a honestidade — mostram também as previsões que não passam. Isso para mim vale ouro.</p>
+        <span class="photo-t-name">Miguel Santos, Braga</span>
+      </div>
+    </div>
+
+    <div class="photo-t-card reveal" style="transition-delay:0.2s">
+      <div class="photo-t-img" style="background-image:url('images/t4.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>Nunca tinha apostado na vida. Achava que era demasiado complicado e que ia perder dinheiro. O gestor explicou-me tudo com calma, passo a passo. Comecei com valores pequenos. No final do primeiro mês percebi que afinal é simples — recebes a previsão, analisas, apostas. A IA faz o trabalho difícil por ti.</p>
+        <span class="photo-t-name">Tiago Oliveira, Coimbra</span>
+      </div>
+    </div>
+
+    <div class="photo-t-card reveal" style="transition-delay:0.25s">
+      <div class="photo-t-img" style="background-image:url('images/t5.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>Trabalho muito e não tenho tempo para analisar estatísticas horas a fio como fazia antes. Este serviço mudou completamente a minha rotina. São 10 minutos de manhã, leio as previsões, faço as apostas e sigo com o meu dia. Os resultados falam por si — três meses consecutivos no positivo.</p>
+        <span class="photo-t-name">Bruno Rodrigues, Setúbal</span>
+      </div>
+    </div>
+
+    <div class="photo-t-card reveal" style="transition-delay:0.3s">
+      <div class="photo-t-img" style="background-image:url('images/t6.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>O que me convenceu a experimentar foi ver a tabela com as previsões negativas. Qualquer serviço sério mostra os erros. Aqui mostram. Isso diz-me que é real. Já levo 4 meses e posso dizer com toda a honestidade — é o melhor investimento que fiz este ano. O retorno mensal cobre a subscrição várias vezes.</p>
+        <span class="photo-t-name">André Costa, Faro</span>
+      </div>
+    </div>
+
+    <div class="photo-t-card reveal" style="transition-delay:0.35s">
+      <div class="photo-t-img" style="background-image:url('images/t7.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>Sou adepto do Sporting e sempre achei que conhecia futebol melhor que ninguém. Mas a IA analisa coisas que eu nunca consideraria — a forma do guarda-redes nos últimos 6 jogos, as estatísticas do árbitro, o cansaço da equipa após jogos europeus. É outro nível de análise. Os meus amigos já me perguntam como é que acerto tanto.</p>
+        <span class="photo-t-name">Nuno Martins, Amadora</span>
+      </div>
+    </div>
+
+    <div class="photo-t-card reveal" style="transition-delay:0.4s">
+      <div class="photo-t-img" style="background-image:url('images/t8.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>Comecei a usar este serviço há dois meses depois de um amigo me recomendar. Fui com expectativas baixas porque já tinha sido enganado antes. Mas desta vez foi diferente — o gestor foi sempre disponível, as previsões chegam todas as manhãs sem falhar e os resultados são reais. Já recomendei a outros três amigos.</p>
+        <span class="photo-t-name">Pedro Almeida, Guimarães</span>
+      </div>
+    </div>
+
+    <div class="photo-t-card reveal" style="transition-delay:0.45s">
+      <div class="photo-t-img" style="background-image:url('images/t9.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>Tenho 54 anos e nunca pensei que ia usar inteligência artificial para nada. O meu filho convenceu-me a experimentar. Hoje sou eu que lhe envio as previsões. É simples, é claro, funciona. Não preciso de perceber como o algoritmo trabalha — vejo os resultados e isso chega. Três meses, três meses no verde.</p>
+        <span class="photo-t-name">Armando Pereira, Aveiro</span>
+      </div>
+    </div>
+
+    <div class="photo-t-card reveal" style="transition-delay:0.5s">
+      <div class="photo-t-img" style="background-image:url('images/t10.jpg')"></div>
+      <div class="photo-t-bubble">
+        <p>O que distingue este serviço de todos os outros que experimentei é a transparência total. Mostram tudo — os acertos e os erros. Explicam porque é que cada previsão foi feita. O gestor responde em minutos, não em dias. Sinto que estou a trabalhar com profissionais a sério e não com alguém a tentar tirar-me dinheiro.</p>
+        <span class="photo-t-name">Filipe Gonçalves, Vila Nova de Gaia</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testemunhos">
+  <div class="testimonials-header reveal">
+    <div class="section-label">Testemunhos</div>
+    <h2 class="section-title">O Que Dizem os Nossos Membros</h2>
+    <p class="section-subtitle" style="margin: 12px auto 0">Resultados reais de homens reais de Portugal</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal" style="transition-delay:0.1s">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>«Comecei com zero conhecimento de apostas. Seguia as previsões sem perceber nada e no primeiro mês ganhei €1.200. A IA é incrível, as explicações são simples e claras.»</p>
+      <div class="t-author">
+        <div class="t-avatar av1">M</div>
+        <div class="t-info">
+          <div class="name">Miguel Ferreira</div>
+          <div class="city">34 anos · Lisboa</div>
+          <div class="badge">Iniciante</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.2s">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>«Já apostava há 8 anos mas estava sempre no empate. Desde que uso o PrognoseAI, o meu ROI subiu 34%. A análise de value bets é o que me convenceu.»</p>
+      <div class="t-author">
+        <div class="t-avatar av2">R</div>
+        <div class="t-info">
+          <div class="name">Rui Gonçalves</div>
+          <div class="city">42 anos · Porto</div>
+          <div class="badge">Experiente</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.3s">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>«Era completamente cético. Fiz o teste grátis sem qualquer expectativa... em 3 semanas vi os resultados. Agora sou membro pago e muito satisfeito.»</p>
+      <div class="t-author">
+        <div class="t-avatar av3">J</div>
+        <div class="t-info">
+          <div class="name">João Rodrigues</div>
+          <div class="city">47 anos · Braga</div>
+          <div class="badge">Cético → Convertido</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.1s">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>«A consistência é o que me surpreende mais. Não são apenas picos aleatórios — semana após semana os resultados mantêm-se. Nunca vi nada assim.»</p>
+      <div class="t-author">
+        <div class="t-avatar av4">P</div>
+        <div class="t-info">
+          <div class="name">Paulo Teixeira</div>
+          <div class="city">39 anos · Setúbal</div>
+          <div class="badge">Experiente</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.2s">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>«Já gastei dinheiro em vários tipsters e nunca resultou. Aqui é diferente — os números são transparentes, o histórico é real. Faço €400-€600 extras por mês.»</p>
+      <div class="t-author">
+        <div class="t-avatar av5">A</div>
+        <div class="t-info">
+          <div class="name">André Costa</div>
+          <div class="city">45 anos · Faro</div>
+          <div class="badge">Cético</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:0.3s">
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>«Sou engenheiro e gosto de dados. Esta IA usa metodologia sólida — não é magia, é ciência. Os 89% de acerto são reais. Recomendo a qualquer pessoa séria.»</p>
+      <div class="t-author">
+        <div class="t-avatar av6">C</div>
+        <div class="t-info">
+          <div class="name">Carlos Mendes</div>
+          <div class="city">38 anos · Coimbra</div>
+          <div class="badge">Experiente</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact" id="contacto">
+  <div class="contact-header reveal">
+    <div class="section-label">Começa Hoje</div>
+    <h2 class="section-title">Obtém as Tuas<br><span class="gold-text">3 Previsões Grátis</span></h2>
+    <p class="section-subtitle">Preenche o formulário e entramos em contacto contigo. Em menos de 2 horas recebes as tuas primeiras previsões.</p>
+  </div>
+  <div class="form-wrap reveal-scale">
+    <div id="form-content">
+      <div style="text-align:center; margin-bottom:32px">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.2);border-radius:100px;padding:8px 20px;font-size:0.8rem;color:#00E676;font-weight:600;">
+          <span style="width:6px;height:6px;border-radius:50%;background:#00E676;box-shadow:0 0 8px #00E676;flex-shrink:0"></span>
+          Totalmente Gratuito · Sem Cartão de Crédito
+        </div>
+      </div>
+      <form id="contact-form" onsubmit="submitForm(event)">
+        <div class="form-group">
+          <label for="name">O teu nome</label>
+          <input type="text" id="name" name="name" placeholder="Ex: João Silva" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="phone">Número de telemóvel</label>
+          <input type="tel" id="phone" name="phone" placeholder="+351 9XX XXX XXX" required autocomplete="tel">
+        </div>
+        <div class="form-privacy">
+          🔒 Os teus dados estão 100% seguros. Nunca partilhamos informação com terceiros.
+        </div>
+        <button type="submit" class="btn-form">
+          🎯 QUERO AS MINHAS PREVISÕES GRÁTIS AGORA
+        </button>
+      </form>
+      <div class="form-guarantee">
+        ✅ Sem spam &nbsp;·&nbsp; ✅ Sem compromisso &nbsp;·&nbsp; ✅ Cancela quando quiseres
+      </div>
+    </div>
+    <div class="success-msg" id="success-msg">
+      <span class="check">🎉</span>
+      <h3>Pedido Enviado com Sucesso!</h3>
+      <p>Entraremos em contacto contigo em menos de 2 horas com as tuas primeiras previsões gratuitas.</p>
+      <p style="margin-top:16px;color:var(--gold);font-weight:600;">Bem-vindo à família PrognoseAI! 🏆</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-header reveal">
+    <div class="section-label">Perguntas Frequentes</div>
+    <h2 class="section-title">Tens Dúvidas?</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item reveal">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Como funciona a oferta gratuita?
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">Após o registo, recebes 3 previsões todos os dias durante 31 dias, completamente gratuitas. Não precisas de cartão de crédito nem de qualquer pagamento inicial. No final do período, tens a opção de continuar como membro pago ou cancelar sem qualquer custo.</div>
+    </div>
+    <div class="faq-item reveal" style="transition-delay:0.1s">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Como são entregues as previsões?
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">As previsões são enviadas diretamente para o teu telemóvel via WhatsApp ou Telegram (à tua escolha), com análise detalhada de cada aposta, odds recomendadas e casa de apostas sugerida.</div>
+    </div>
+    <div class="faq-item reveal" style="transition-delay:0.2s">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Os 89% de taxa de acerto são reais?
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">Sim, 89% é a nossa média calculada nos últimos 12 meses com base em mais de 3.200 previsões verificadas. O histórico completo está disponível para auditoria por qualquer membro. A transparência é um dos nossos valores fundamentais.</div>
+    </div>
+    <div class="faq-item reveal" style="transition-delay:0.3s">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Preciso de experiência em apostas?
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">Não. O PrognoseAI foi desenhado para todos os níveis. Se és iniciante, as previsões incluem explicações completas. Se és experiente, tens acesso a dados estatísticos avançados. A IA adapta-se ao teu perfil.</div>
+    </div>
+    <div class="faq-item reveal" style="transition-delay:0.4s">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Que desportos cobre a IA?
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">A nossa IA cobre futebol (Liga Portugal, Premier League, La Liga, Bundesliga, Serie A, Champions League), ténis (ATP, WTA, Grand Slams), basquetebol (NBA, Euroliga) e futebol americano (NFL). Novos desportos são adicionados regularmente.</div>
+    </div>
+    <div class="faq-item reveal" style="transition-delay:0.5s">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        Posso cancelar a qualquer momento?
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">Absolutamente. Podes cancelar a qualquer momento sem qualquer penalização. Durante o período gratuito de 31 dias, não existe qualquer custo independentemente de quando cancelares.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Prognose<span>AI</span></div>
+  <p>O sistema de previsões desportivas mais avançado, powered by Artificial Intelligence.</p>
+  <p>Feito com 🤖 em Portugal · © 2025 PrognoseAI · Todos os direitos reservados</p>
+  <div class="footer-disclaimer">
+    ⚠️ Aviso Legal: As apostas desportivas envolvem risco. Aposte com responsabilidade. O jogo pode criar dependência — Linha de Apoio ao Jogo: 800 203 981. Conteúdo destinado a maiores de 18 anos. A PrognoseAI fornece análises informativas e não garante lucros. Resultados passados não garantem resultados futuros.
+  </div>
+</footer>
+
+<!-- FLOATING CTA -->
+<a href="#contacto" class="floating-cta" id="floating-cta">
+  <div class="floating-btn">
+    🎯 3 Previsões Grátis
+  </div>
+</a>
+
+<script>
+// PARTICLES
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let W, H;
+
+function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.size = Math.random() * 1.5 + 0.3;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.5 + 0.1;
+    this.color = Math.random() > 0.6 ? '#C9A84C' : '#ffffff';
+  }
+  update() {
+    this.x += this.speedX; this.y += this.speedY;
+    if (this.x < 0 || this.x > W || this.y < 0 || this.y > H) this.reset();
+  }
+  draw() {
+    ctx.save(); ctx.globalAlpha = this.opacity; ctx.fillStyle = this.color;
+    ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fill(); ctx.restore();
+  }
+}
+
+for (let i = 0; i < 150; i++) particles.push(new Particle());
+
+function drawConnections() {
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 100) {
+        ctx.save(); ctx.globalAlpha = (1 - dist / 100) * 0.08;
+        ctx.strokeStyle = '#C9A84C'; ctx.lineWidth = 0.5;
+        ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke(); ctx.restore();
+      }
+    }
+  }
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => { p.update(); p.draw(); });
+  drawConnections();
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// NAV SCROLL
+const navbar = document.getElementById('navbar');
+const floatingCta = document.getElementById('floating-cta');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+  floatingCta.style.opacity = window.scrollY > 400 ? '1' : '0';
+  floatingCta.style.pointerEvents = window.scrollY > 400 ? 'all' : 'none';
+});
+
+// SCROLL REVEAL
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => revealObserver.observe(el));
+
+// COUNTER ANIMATION
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.classList.contains('counted')) {
+      e.target.classList.add('counted');
+      animateCounter(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+function animateCounter(el) {
+  const target = parseInt(el.dataset.count);
+  if (!target) return;
+  const duration = 2000;
+  const start = performance.now();
+  const fmt = target >= 1000000 ? v => (v / 1000000).toFixed(1) + 'M' :
+              target >= 1000 ? v => Math.floor(v / 1000) + 'K' : v => Math.floor(v);
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = fmt(target * eased);
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = fmt(target);
+  }
+  requestAnimationFrame(step);
+}
+
+// PROOF TABS
+function showTab(idx) {
+  document.querySelectorAll('.proof-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+  document.querySelectorAll('.proof-table-wrap').forEach((w, i) => w.classList.toggle('active', i === idx));
+}
+
+// FAQ
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// TELEGRAM CONFIG — вставьте свои значения
+const TG_BOT_TOKEN = 'ВСТАВЬТЕ_ТОКЕН_БОТА';
+const TG_CHAT_ID   = 'ВСТАВЬТЕ_CHAT_ID';
+
+function getUtmParams() {
+  const p = new URLSearchParams(window.location.search);
+  return {
+    source:   p.get('utm_source')   || '',
+    medium:   p.get('utm_medium')   || '',
+    campaign: p.get('utm_campaign') || '',
+    content:  p.get('utm_content')  || '',
+    term:     p.get('utm_term')     || '',
+    id:       p.get('utm_id')       || ''
+  };
+}
+
+function sendToTelegram(name, phone) {
+  const utm = getUtmParams();
+  const txId = Date.now() + ':' + Math.floor(Math.random() * 9999999999);
+  const pageUrl = window.location.href.split('?')[0];
+
+  const lines = [
+    '📋 <b>Request details:</b>',
+    `name: ${name}`,
+    `phone: ${phone}`,
+    '',
+    '<b>Additional information:</b>',
+    `<i>Transaction ID: ${txId}</i>`,
+    `<i>URL: ${pageUrl}</i>`,
+    utm.source   ? `<i>UTM source: ${utm.source}</i>`     : null,
+    utm.medium   ? `<i>UTM medium: ${utm.medium}</i>`     : null,
+    utm.campaign ? `<i>UTM campaign: ${utm.campaign}</i>` : null,
+    utm.content  ? `<i>UTM content: ${utm.content}</i>`   : null,
+    utm.term     ? `<i>UTM term: ${utm.term}</i>`         : null,
+    utm.id       ? `<i>UTM id: ${utm.id}</i>`             : null,
+    '-----'
+  ].filter(l => l !== null).join('\n');
+
+  fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ chat_id: TG_CHAT_ID, text: lines, parse_mode: 'HTML' })
+  }).catch(() => {});
+}
+
+// FORM
+function submitForm(e) {
+  e.preventDefault();
+  const btn = document.querySelector('.btn-form');
+  const name  = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  btn.textContent = '⏳ A enviar...';
+  btn.disabled = true;
+  sendToTelegram(name, phone);
+  setTimeout(() => {
+    document.getElementById('form-content').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+    if (typeof fbq !== 'undefined') fbq('track', 'Lead');
+  }, 1500);
+}
+
+// SPOTS COUNTER
+let spots = 23;
+setInterval(() => {
+  if (Math.random() < 0.3 && spots > 5) {
+    spots--;
+    const el = document.getElementById('spots-left');
+    if (el) el.textContent = spots;
+  }
+}, 8000);
+
+// MOUSE PARALLAX
+document.addEventListener('mousemove', (e) => {
+  const mx = (e.clientX / window.innerWidth - 0.5) * 20;
+  const my = (e.clientY / window.innerHeight - 0.5) * 20;
+  const grid = document.getElementById('hero-grid');
+  if (grid) grid.style.transform = `translate(${mx * 0.3}px, ${my * 0.3}px)`;
+});
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// WINS DRAG SCROLL
+const winsScroll = document.getElementById('wins-scroll');
+let isDragging = false, startX, scrollLeft;
+if (winsScroll) {
+  winsScroll.addEventListener('mousedown', e => { isDragging = true; startX = e.pageX - winsScroll.offsetLeft; scrollLeft = winsScroll.scrollLeft; });
+  winsScroll.addEventListener('mouseleave', () => isDragging = false);
+  winsScroll.addEventListener('mouseup', () => isDragging = false);
+  winsScroll.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    e.preventDefault();
+    winsScroll.scrollLeft = scrollLeft - (e.pageX - winsScroll.offsetLeft - startX) * 2;
+  });
+}
+</script>
+</body>
+</html>
